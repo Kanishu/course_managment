@@ -1,0 +1,16 @@
+# Local secrets and environment configuration
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local dependencies and build output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/*.local
+
+# Operating system files
+**/.DS_Store
+
+# Legacy import data contains account information and must stay local
+/course-management-backend/db.json
