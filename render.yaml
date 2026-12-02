@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: course-management-api
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: course-management-backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: course_management
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://course-management-app-dusky.vercel.app

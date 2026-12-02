@@ -12,7 +12,7 @@ const databaseName = process.env.MONGODB_DB || "course_management";
 const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
 const sourcePath = new URL("./db.json", import.meta.url);
 const source = JSON.parse(await readFile(sourcePath, "utf8"));
-const client = new MongoClient(mongoUri);
+const client = new MongoClient(mongoUri, { family: 4 });
 
 try {
   await client.connect();
